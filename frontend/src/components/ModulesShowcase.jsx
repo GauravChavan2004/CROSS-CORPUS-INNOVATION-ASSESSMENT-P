@@ -36,46 +36,46 @@ export default function ModulesShowcase({ onExploreModule }) {
   ];
 
   return (
-    <section className="section-wrapper" id="modules" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-      <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+    <section className="section-wrapper section-bordered" id="modules">
+      <div className="section-header">
         <span className="section-tag">Framework Architecture</span>
         <h2 className="section-heading">Core System Modules</h2>
-        <p className="section-subtext" style={{ margin: '0 auto' }}>
+        <p className="section-subtext">
           Explore the three core computational modules powering our Cross-Corpus Innovation AI decision platform.
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.75rem' }}>
+      <div className="grid-auto-3">
         {modules.map((m, idx) => (
-          <div 
-            key={idx} 
-            className="glass-panel" 
-            style={{ 
-              padding: '2.25rem', 
-              display: 'flex', 
-              flexDirection: 'column', 
+          <div
+            key={idx}
+            className="glass-panel"
+            style={{
+              padding: '2rem',
+              display: 'flex',
+              flexDirection: 'column',
               justifyContent: 'space-between',
               position: 'relative',
               overflow: 'hidden'
             }}
           >
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: 'var(--bg-chip)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   {m.icon}
                 </div>
                 <span className={`tag ${m.tagColor}`}>{m.badge}</span>
               </div>
 
-              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--gold-primary)', letterSpacing: '0.1em', marginBottom: '0.35rem' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--gold-primary)', letterSpacing: '0.1em', marginBottom: '0.35rem' }}>
                 {m.number}
               </div>
 
-              <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.5rem', lineHeight: 1.3 }}>
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.45rem', lineHeight: 1.3 }}>
                 {m.title}
               </h3>
 
-              <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-dim)', marginBottom: '1rem' }}>
+              <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-dim)', marginBottom: '0.95rem' }}>
                 {m.subtitle}
               </div>
 
@@ -84,26 +84,16 @@ export default function ModulesShowcase({ onExploreModule }) {
               </p>
             </div>
 
-            <div style={{ paddingTop: '1.25rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ paddingTop: '1.15rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <button
+                type="button"
+                className="btn-ghost-link"
                 onClick={() => onExploreModule(m.actionKey)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--text-main)',
-                  fontWeight: 700,
-                  fontSize: '0.88rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  cursor: 'pointer',
-                  padding: 0
-                }}
               >
                 Run Assessment <ArrowRight size={15} color="var(--gold-primary)" />
               </button>
 
-              <Layers size={16} color="var(--text-dim)" />
+              <Layers size={16} color="var(--text-dim)" aria-hidden="true" />
             </div>
           </div>
         ))}

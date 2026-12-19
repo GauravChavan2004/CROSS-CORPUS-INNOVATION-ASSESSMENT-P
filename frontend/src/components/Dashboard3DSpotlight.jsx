@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Sparkles, Orbit, Eye, MousePointerClick, ArrowUpRight } from 'lucide-react';
+import { Box, Sparkles, Orbit, MousePointerClick, ArrowUpRight } from 'lucide-react';
 
 export default function Dashboard3DSpotlight({ onLaunch3DUniverse }) {
   const features = [
@@ -26,24 +26,39 @@ export default function Dashboard3DSpotlight({ onLaunch3DUniverse }) {
   ];
 
   return (
-    <section className="section-wrapper" id="3d-universe" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-      <div className="glass-panel" style={{ padding: '3rem 2.5rem', background: 'radial-gradient(circle at 80% 20%, rgba(197, 155, 76, 0.12) 0%, rgba(13, 18, 30, 0.85) 60%)', border: '1px solid var(--border-gold)' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem', alignItems: 'center' }}>
+    <section className="section-wrapper section-bordered" id="3d-universe">
+      <div
+        className="glass-panel"
+        style={{
+          padding: 'clamp(1.5rem, 4vw, 3rem)',
+          background: 'radial-gradient(circle at 85% 15%, rgba(197, 155, 76, 0.14) 0%, var(--bg-card) 62%)',
+          border: '1px solid var(--border-gold)'
+        }}
+      >
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+            gap: '2.25rem',
+            alignItems: 'center'
+          }}
+        >
           <div>
             <div className="pill-badge" style={{ marginBottom: '1rem' }}>
               <span className="pill-dot"></span>
               3D ANIMATIONS IN DASHBOARD
             </div>
 
-            <h2 style={{ fontSize: 'clamp(2rem, 3.2vw, 2.8rem)', fontWeight: 850, color: 'var(--text-main)', lineHeight: 1.2, marginBottom: '1.25rem' }}>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 3.1vw, 2.65rem)', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.18, marginBottom: '1.1rem', letterSpacing: '-0.02em' }}>
               Spatial 3D Animated Cross-Corpus Universe
             </h2>
 
-            <p style={{ fontSize: '1.05rem', color: 'var(--text-muted)', lineHeight: 1.65, marginBottom: '2rem' }}>
+            <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.65, marginBottom: '1.85rem' }}>
               Experience research intelligence beyond flat 2D tables. Our spatial 3D engine renders every paper citation, patent prior-art boundary, and unresolved gap cluster in a real-time animated universe directly inside your analysis dashboard.
             </p>
 
             <button
+              type="button"
               onClick={onLaunch3DUniverse}
               className="btn-gold"
             >
@@ -51,25 +66,29 @@ export default function Dashboard3DSpotlight({ onLaunch3DUniverse }) {
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))',
+              gap: '1rem'
+            }}
+          >
             {features.map((feat, idx) => (
-              <div 
-                key={idx} 
-                style={{ 
-                  background: 'rgba(255, 255, 255, 0.04)', 
-                  border: '1px solid var(--border-subtle)', 
-                  borderRadius: '12px', 
+              <div
+                key={idx}
+                className="inset-panel"
+                style={{
                   padding: '1.25rem',
-                  transition: 'all 0.25s ease'
+                  transition: 'border-color 0.2s ease, transform 0.2s ease'
                 }}
               >
-                <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
+                <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'var(--bg-chip)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
                   {feat.icon}
                 </div>
-                <h4 style={{ fontSize: '1rem', fontWeight: 750, color: 'var(--text-main)', marginBottom: '0.35rem' }}>
+                <h3 style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.35rem', lineHeight: 1.35 }}>
                   {feat.title}
-                </h4>
-                <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                </h3>
+                <p style={{ margin: 0, fontSize: '0.83rem', color: 'var(--text-muted)', lineHeight: 1.52 }}>
                   {feat.desc}
                 </p>
               </div>

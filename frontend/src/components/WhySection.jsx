@@ -30,33 +30,42 @@ export default function WhySection() {
   ];
 
   return (
-    <section className="section-wrapper" id="why">
-      <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+    <section className="section-wrapper section-bordered" id="why">
+      <div className="section-header">
         <span className="section-tag">Value Proposition</span>
         <h2 className="section-heading">Why Dual-Corpus Innovation AI?</h2>
-        <p className="section-subtext" style={{ margin: '0 auto' }}>
+        <p className="section-subtext">
           Traditional analysis operates in isolated silos. Academic papers emphasize scientific discovery without patent awareness, while patent databases omit theoretical rigor. Our framework unifies both.
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+      <div className="grid-auto-4">
         {pillars.map((pillar, idx) => (
-          <div key={idx} className="glass-panel" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div
+            key={idx}
+            className="glass-panel"
+            style={{
+              padding: '1.85rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between'
+            }}
+          >
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: 'var(--bg-chip)', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   {pillar.icon}
                 </div>
                 <span className="tag tag-gold">{pillar.badge}</span>
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-main)' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.7rem', color: 'var(--text-main)', lineHeight: 1.3 }}>
                 {pillar.title}
               </h3>
-              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.91rem', color: 'var(--text-muted)', lineHeight: 1.62 }}>
                 {pillar.description}
               </p>
             </div>
-            <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem', color: 'var(--gold-light)' }}>
+            <div style={{ marginTop: '1.4rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem', fontWeight: 600, color: 'var(--gold-light)' }}>
               <CheckCircle2 size={16} /> Operational Framework Standard
             </div>
           </div>

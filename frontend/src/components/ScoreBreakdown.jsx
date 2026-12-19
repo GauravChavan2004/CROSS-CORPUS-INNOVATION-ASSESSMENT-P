@@ -17,30 +17,30 @@ export default function ScoreBreakdown({ factors }) {
 
   return (
     <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <BarChart3 style={{ color: 'var(--primary-teal)' }} size={20} />
-          <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#fff' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+          <BarChart3 style={{ color: 'var(--primary-teal)', flexShrink: 0 }} size={20} />
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
             Multidimensional Innovation Assessment Score
           </h3>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(20, 184, 166, 0.15)', border: '1px solid rgba(20, 184, 166, 0.3)', borderRadius: '12px', padding: '0.5rem 1rem' }}>
-          <Award style={{ color: 'var(--primary-teal)' }} size={22} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', background: 'rgba(20, 184, 166, 0.14)', border: '1px solid rgba(20, 184, 166, 0.32)', borderRadius: '12px', padding: '0.55rem 1rem' }}>
+          <Award style={{ color: 'var(--primary-teal)', flexShrink: 0 }} size={22} />
           <div>
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Overall Score</div>
-            <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#fff', lineHeight: 1 }}>{totalScore} <span style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>/ 100</span></div>
+            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Overall Score</div>
+            <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.05 }}>{totalScore} <span style={{ fontSize: '0.8rem', color: 'var(--text-dim)' }}>/ 100</span></div>
           </div>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+      <div className="grid-auto-2">
         {factorKeys.map(({ key, label, color }) => {
           const score = factors[key] || 0;
           return (
             <div key={key} className="factor-row">
               <div className="factor-header">
-                <span style={{ color: 'var(--text-muted)' }}>{label}</span>
+                <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{label}</span>
                 <span style={{ color, fontWeight: 700 }}>{score} / 100</span>
               </div>
               <div className="progress-track">

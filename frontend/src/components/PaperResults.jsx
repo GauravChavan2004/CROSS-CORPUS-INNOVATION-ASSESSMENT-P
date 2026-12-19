@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  BookOpen, ExternalLink, Calendar, User, Database, Download,
+  ExternalLink, Calendar, User, Database, Download,
   Lock, CheckCircle2, AlertCircle, Quote, Sparkles, Layers
 } from 'lucide-react';
 import { downloadPaperPdf } from '../services/api';
@@ -42,7 +42,7 @@ export default function PaperResults({ papers }) {
   };
 
   return (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
+    <div style={{ display: 'grid', gap: '1.35rem' }}>
       {papers.map((paper, idx) => {
         const isOA = Boolean(paper.is_open_access || (paper.open_access_status && paper.open_access_status !== 'closed'));
         const hasPdf = Boolean(paper.pdf_url);
@@ -54,16 +54,15 @@ export default function PaperResults({ papers }) {
             key={paper.paper_id || idx}
             className="glass-panel paper-card"
             style={{
-              padding: '1.75rem',
+              padding: '1.65rem',
               position: 'relative',
-              borderRadius: '16px',
-              border: '1px solid rgba(255, 255, 255, 0.12)'
+              borderRadius: '16px'
             }}
           >
             {/* Top row: Badges, Relevance, and Primary Actions */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '0.85rem' }}>
-              <div>
-                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+              <div style={{ flex: '1 1 340px' }}>
+                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '0.6rem' }}>
                   <span className="tag tag-teal" style={{ fontWeight: 700 }}>
                     #{idx + 1} {paper.paper_id}
                   </span>
@@ -71,12 +70,12 @@ export default function PaperResults({ papers }) {
                   <span
                     className="tag"
                     style={{
-                      background: paper.source_provider === 'openalex' ? 'rgba(59, 130, 246, 0.18)' : 'rgba(255, 255, 255, 0.08)',
-                      color: paper.source_provider === 'openalex' ? '#60a5fa' : '#94a3b8',
-                      border: '1px solid rgba(255,255,255,0.12)'
+                      background: paper.source_provider === 'openalex' ? 'rgba(59, 130, 246, 0.16)' : 'var(--bg-chip)',
+                      color: paper.source_provider === 'openalex' ? 'var(--accent-blue)' : 'var(--text-muted)',
+                      border: `1px solid ${paper.source_provider === 'openalex' ? 'rgba(59, 130, 246, 0.35)' : 'var(--border-subtle)'}`
                     }}
                   >
-                    <Database size={12} style={{ display: 'inline', marginRight: '4px' }} />
+                    <Database size={12} />
                     {paper.source_provider === 'openalex' ? 'OpenAlex API' : 'Academic Fixture'}
                   </span>
 
@@ -84,60 +83,56 @@ export default function PaperResults({ papers }) {
                     <span
                       className="tag"
                       style={{
-                        background: 'rgba(16, 185, 129, 0.18)',
-                        color: '#34d399',
+                        background: 'rgba(16, 185, 129, 0.16)',
+                        color: 'var(--accent-emerald)',
                         border: '1px solid rgba(16, 185, 129, 0.35)',
                         fontWeight: 650
                       }}
                     >
-                      <CheckCircle2 size={12} style={{ display: 'inline', marginRight: '4px' }} />
+                      <CheckCircle2 size={12} />
                       Open Access {paper.open_access_status ? `(${paper.open_access_status})` : ''}
                     </span>
                   ) : (
                     <span
                       className="tag"
                       style={{
-                        background: 'rgba(244, 63, 94, 0.15)',
-                        color: '#fb7185',
+                        background: 'rgba(244, 63, 94, 0.14)',
+                        color: 'var(--accent-rose)',
                         border: '1px solid rgba(244, 63, 94, 0.3)'
                       }}
                     >
-                      <Lock size={12} style={{ display: 'inline', marginRight: '4px' }} />
+                      <Lock size={12} />
                       Paywalled / Subscription
                     </span>
                   )}
 
                   {paper.relevance_score !== null && paper.relevance_score !== undefined && (
                     <span
-                      className="tag"
-                      style={{
-                        background: 'rgba(217, 119, 6, 0.2)',
-                        color: '#f59e0b',
-                        border: '1px solid rgba(217, 119, 6, 0.4)',
-                        fontWeight: 700
-                      }}
+                      className="tag tag-amber"
+                      style={{ fontWeight: 700 }}
                     >
-                      <Sparkles size={12} style={{ display: 'inline', marginRight: '4px' }} />
+                      <Sparkles size={12} />
                       Relevance: {Number(paper.relevance_score).toFixed(1)}%
                     </span>
                   )}
                 </div>
 
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 750, color: '#fff', lineHeight: 1.35, margin: 0 }}>
+                <h3 style={{ fontSize: '1.18rem', fontWeight: 750, color: 'var(--text-main)', lineHeight: 1.38, margin: 0 }}>
                   {paper.title}
                 </h3>
 
                 {paper.journal && (
-                  <div style={{ fontSize: '0.85rem', color: 'var(--primary-teal)', marginTop: '0.25rem', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--primary-teal)', marginTop: '0.3rem', fontWeight: 600 }}>
                     {paper.journal}
                   </div>
                 )}
               </div>
 
               {/* Action Buttons: DOWNLOAD PAPER + VIEW SOURCE */}
-              <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 {hasPdf ? (
                   <button
+                    type="button"
                     className="btn-paper-download"
                     onClick={() => handleDownload(paper)}
                     disabled={downloadingId === paper.paper_id}
@@ -151,7 +146,7 @@ export default function PaperResults({ papers }) {
                     className="btn-paper-disabled"
                     title="Direct PDF is restricted by publisher authentication or subscription"
                   >
-                    <Lock size={13} style={{ marginRight: '4px' }} />
+                    <Lock size={13} />
                     PDF NOT AVAILABLE
                   </span>
                 )}
@@ -174,17 +169,18 @@ export default function PaperResults({ papers }) {
             {/* Download Status Notification */}
             {feedback && (
               <div
+                role="status"
                 style={{
                   fontSize: '0.82rem',
-                  padding: '0.5rem 0.8rem',
+                  padding: '0.55rem 0.85rem',
                   borderRadius: '8px',
                   marginBottom: '0.85rem',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.4rem',
-                  background: feedback.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                  color: feedback.type === 'success' ? '#34d399' : '#f87171',
-                  border: `1px solid ${feedback.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`
+                  gap: '0.45rem',
+                  background: feedback.type === 'success' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(239, 68, 68, 0.14)',
+                  color: feedback.type === 'success' ? 'var(--accent-emerald)' : 'var(--accent-rose)',
+                  border: `1px solid ${feedback.type === 'success' ? 'rgba(16, 185, 129, 0.32)' : 'rgba(239, 68, 68, 0.32)'}`
                 }}
               >
                 {feedback.type === 'success' ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
@@ -193,41 +189,39 @@ export default function PaperResults({ papers }) {
             )}
 
             {/* Abstract */}
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.55, marginBottom: '1.1rem' }}>
-              {paper.abstract || <em style={{ color: '#94a3b8' }}>Abstract unavailable from paper source.</em>}
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.91rem', lineHeight: 1.6, marginBottom: '1.1rem' }}>
+              {paper.abstract || <em style={{ color: 'var(--text-dim)' }}>Abstract unavailable from paper source.</em>}
             </p>
 
             {/* Retrieval Score Breakdown Chips */}
             {(paper.bm25_score !== null || paper.tfidf_score !== null || paper.semantic_score !== null || paper.rrf_score !== null) && (
               <div
+                className="inset-panel"
                 style={{
                   display: 'flex',
                   flexWrap: 'wrap',
                   gap: '0.75rem',
-                  padding: '0.65rem 0.9rem',
-                  background: 'rgba(15, 23, 42, 0.55)',
-                  borderRadius: '10px',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
-                  fontSize: '0.78rem',
-                  color: '#94a3b8',
+                  padding: '0.68rem 0.95rem',
+                  fontSize: '0.79rem',
+                  color: 'var(--text-muted)',
                   marginBottom: '1rem',
                   alignItems: 'center'
                 }}
               >
-                <span style={{ fontWeight: 700, color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                <span style={{ fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                   <Layers size={13} color="var(--primary-teal)" /> Retrieval Scores:
                 </span>
                 {paper.bm25_score !== null && paper.bm25_score !== undefined && (
-                  <span>BM25: <strong style={{ color: '#e2e8f0' }}>{Number(paper.bm25_score).toFixed(3)}</strong></span>
+                  <span>BM25: <strong style={{ color: 'var(--text-main)' }}>{Number(paper.bm25_score).toFixed(3)}</strong></span>
                 )}
                 {paper.tfidf_score !== null && paper.tfidf_score !== undefined && (
-                  <span>TF-IDF: <strong style={{ color: '#e2e8f0' }}>{Number(paper.tfidf_score).toFixed(3)}</strong></span>
+                  <span>TF-IDF: <strong style={{ color: 'var(--text-main)' }}>{Number(paper.tfidf_score).toFixed(3)}</strong></span>
                 )}
                 {paper.semantic_score !== null && paper.semantic_score !== undefined && (
-                  <span>MiniLM: <strong style={{ color: '#e2e8f0' }}>{Number(paper.semantic_score).toFixed(3)}</strong></span>
+                  <span>MiniLM: <strong style={{ color: 'var(--text-main)' }}>{Number(paper.semantic_score).toFixed(3)}</strong></span>
                 )}
                 {paper.rrf_score !== null && paper.rrf_score !== undefined && (
-                  <span>RRF: <strong style={{ color: '#e2e8f0' }}>{Number(paper.rrf_score).toFixed(4)}</strong></span>
+                  <span>RRF: <strong style={{ color: 'var(--text-main)' }}>{Number(paper.rrf_score).toFixed(4)}</strong></span>
                 )}
               </div>
             )}
@@ -237,7 +231,7 @@ export default function PaperResults({ papers }) {
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: '1.25rem',
+                gap: '1.15rem',
                 fontSize: '0.82rem',
                 color: 'var(--text-dim)',
                 borderTop: '1px solid var(--border-subtle)',
@@ -260,15 +254,15 @@ export default function PaperResults({ papers }) {
               )}
 
               {paper.doi && (
-                <span style={{ color: '#94a3b8' }}>
-                  DOI: <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" style={{ color: '#93c5fd', textDecoration: 'underline' }}>{paper.doi}</a>
+                <span style={{ color: 'var(--text-muted)' }}>
+                  DOI: <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)', textDecoration: 'underline' }}>{paper.doi}</a>
                 </span>
               )}
             </div>
 
             {/* Keywords */}
             {paper.keywords && paper.keywords.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.75rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.85rem' }}>
                 {paper.keywords.map((kw, kIdx) => (
                   <span key={kIdx} className="tag">{kw}</span>
                 ))}
